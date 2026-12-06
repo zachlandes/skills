@@ -122,6 +122,91 @@ Or copy the `skills/ai-tells` folder into your agent's skills folder.
 
 Every sentence you check is sent to TypeSafe, so check text you are free to share.
 
+## explainer-core
+
+Fluent prose about code is dangerous when it is slightly wrong, because a polished explanation reads more convincingly than the raw diff or plan.
+`explainer-core` is the shared contract for writing self-contained HTML comprehension explainers that stay anchored to code read on the current run.
+Use it directly for a standalone concept or architecture explainer, or pair it with `plan-explainer` or `pr-explainer`.
+
+It sets the shared rules across all three skills: an explainer is never a correctness verdict, every claim about existing code lands on a real `file:line` anchor, background comes in two tiers (narrow always, deep optional and skippable), output is self-contained inline HTML with inline SVG figures and zero external subresources, every quoted literal is HTML-escaped, and every page ends with ungraded explain-it-back topics.
+Explainers are point-in-time comprehension aids and are never committed to a project branch.
+
+### What you need
+
+- Access to the repository or code being explained, so every claim about current behavior is verified against files read directly on that run.
+- A way to view a self-contained HTML page, such as a local browser or HTML preview.
+
+### Install
+
+```sh
+npx skills add zachlandes/skills --skill explainer-core
+```
+
+Or copy the `skills/explainer-core` folder into your agent's skills folder.
+
+### Use
+
+> Use explainer-core to explain how the retry queue and backoff worker fit together.
+
+> Write a standalone architecture explainer for our authentication middleware.
+
+## plan-explainer
+
+Before work starts is the cheapest time to catch a design mistake.
+`plan-explainer` pairs with `explainer-core` to explain a design or build proposal awaiting a decision.
+
+Most plans get no explainer: the triage gate skips small or easily reversed choices and writes a page only when there is a concrete worked example plus a real drawback and a serious alternative to weigh.
+When a plan clears the gate, the page follows the Rust RFC shape: two-tier background, the proposal taught as if already shipped through worked examples, a reference pass back over the same examples, drawbacks, rationale and alternatives including doing nothing, unresolved questions, and explain-it-back topics.
+Existing-system claims must trace to `file:line` code read on that run, while every claim about proposed behavior is visibly marked as a prediction with its basis named.
+
+### What you need
+
+- `explainer-core` installed alongside `plan-explainer`.
+- Both the proposal and the existing codebase it would land in, read directly on that run.
+
+### Install
+
+```sh
+npx skills add zachlandes/skills --skill explainer-core
+npx skills add zachlandes/skills --skill plan-explainer
+```
+
+Or copy both `skills/explainer-core` and `skills/plan-explainer` into your agent's skills folder.
+
+### Use
+
+> Use plan-explainer on docs/rfc-job-scheduler.md before we approve it.
+
+> Write a plan explainer comparing our proposed cache invalidation design with doing nothing.
+
+## pr-explainer
+
+Tests and CI answer whether a pull request is right; `pr-explainer` pairs with `explainer-core` to answer what the system just became.
+It supplements a pull request handoff without replacing or delaying review.
+
+Its triage gate is conceptual content, not line count: if you cannot write five non-gotcha questions with real distractors about the change, skip the explainer quietly.
+When a change clears the gate, the page walks through two-tier background, intuition on toy data before code, a literate diff ordered as an argument rather than alphabetically, a five-question read-only quiz anchored to real `file:line` code with hidden answers and per-option explanations, and explain-it-back topics.
+
+### What you need
+
+- `explainer-core` installed alongside `pr-explainer`.
+- The pull request diff against its target branch and the surrounding code, read directly on that run.
+
+### Install
+
+```sh
+npx skills add zachlandes/skills --skill explainer-core
+npx skills add zachlandes/skills --skill pr-explainer
+```
+
+Or copy both `skills/explainer-core` and `skills/pr-explainer` into your agent's skills folder.
+
+### Use
+
+> Use pr-explainer to write a comprehension aid for pull request #42.
+
+> Explain what this branch changes in the routing rules before I review the diff.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
